@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Muse Glimmer 1.5 (30B oQ4e) — Agentic Coding Benchmark Report</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #161a22;
+      --panel-alt: #1c212c;
+      --border: #283041;
+      --text: #e6eaf2;
+      --muted: #9aa4b8;
+      --accent: #6ea8fe;
+      --green: #3ddc97;
+      --green-bg: rgba(61, 220, 151, 0.12);
+      --amber: #f7b955;
+      --amber-bg: rgba(247, 185, 85, 0.12);
+      --purple: #b589ff;
+      --code-bg: #11141b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 36px 20px 72px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(145deg, #181e29 0%, #131720 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grade-badge {
+      background: var(--green-bg);
+      border: 1px solid rgba(61, 220, 151, 0.35);
+      border-radius: 14px;
+      padding: 16px 22px;
+      text-align: center;
+      min-width: 150px;
+    }
+
+    .grade-letter {
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--green);
+      line-height: 1.1;
+    }
+
+    .grade-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      margin: 6px 0 2px;
+    }
+
+    .kpi-note {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 19px;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    h3 {
+      margin: 20px 0 8px;
+      font-size: 16px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .pill-green {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid rgba(61, 220, 151, 0.3);
+    }
+
+    .pill-amber {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid rgba(247, 185, 85, 0.3);
+    }
+
+    .task-card {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .task-card:last-child { margin-bottom: 0; }
+
+    .task-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .task-title {
+      font-weight: 700;
+      font-size: 15.5px;
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    li { margin-bottom: 6px; font-size: 14.5px; }
+
+    code {
+      font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: #c9d8ff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bar {
+      height: 8px;
+      border-radius: 4px;
+      background: var(--accent);
+    }
+
+    .bar-think { background: var(--purple); }
+    .bar-gen { background: var(--green); }
+
+    .callout {
+      background: var(--panel-alt);
+      border-left: 3px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-top: 14px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="eyebrow">OpenCode Local Model Evaluation · Dec 23, 2026</div>
+        <h1>Muse-Glimmer-1.5-30B-oQ4e</h1>
+        <p class="subtitle">
+          Host: <code>macmini</code> (<code>http://192.168.1.228:8000/v1</code> · oMLX v0.8.7 · 5.52 bpw oQ4e · DFlash2 4-bit draft · affine8 KV)
+          <br />
+          Worker Session: <code>ses_d5c6516aaffeFIrCmYAy5JSu41</code> · Context Limit: <code>262,144</code> · Max Output: <code>65,536</code>
+        </p>
+      </div>
+      <div class="grade-badge">
+        <div class="grade-letter">A</div>
+        <div class="grade-sub">18.5 / 19 Grader Score<br />120 / 120 Self-Tests</div>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">First-Run Test Pass</div>
+        <div class="kpi-value" style="color: var(--green);">120 / 120</div>
+        <div class="kpi-note">Zero bug-fix retries needed</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Tool Call Accuracy</div>
+        <div class="kpi-value" style="color: var(--green);">15 / 15</div>
+        <div class="kpi-note">0 schema errors · 0 edit mismatches</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Sustained Generation</div>
+        <div class="kpi-value" style="color: var(--accent);">36.6 tok/s</div>
+        <div class="kpi-note">38–45 tok/s on code-write turns</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Wall-Clock Duration</div>
+        <div class="kpi-value">17.4 min</div>
+        <div class="kpi-note">1,046s total (342s TTFT + 688s gen)</div>
+      </div>
+    </div>
+
+    <section>
+      <h2>
+        <span>1. Coding Tasks &amp; Grading Breakdown</span>
+        <span class="pill pill-green">All Functional Checks Passed</span>
+      </h2>
+
+      <div class="task-card">
+        <div class="task-header">
+          <div class="task-title">Task 1: Multi-Bug Diagnosis &amp; Repair (<code>buggy_scheduler.py</code> + 38 tests)</div>
+          <span class="pill pill-green">9.5 / 10</span>
+        </div>
+        <ul>
+          <li><strong>All 6 seeded bugs identified and fixed</strong> in 3 surgical <code>edit</code> tool calls while preserving every public signature.</li>
+          <li><strong>Interval merger</strong>: Fixed nested-interval truncation with <code>max(prev_end, end)</code> and adjacent merging with <code>start &lt;= prev_end + 1</code>. <em>(Minor -0.5 note: <code>prev_end + 1</code> merges discrete integer neighbors like <code>(1,3)+(4,6)</code> in addition to touching endpoints <code>(1,3)+(3,5)</code>; defensible given "integer intervals" in the docstring, though an unstated assumption.)</em></li>
+          <li><strong>Topological sort</strong>: Fixed reversed dependency edges (<code>in_degree[task.name]</code>, <code>dependents[dep].append(task.name)</code>), deduplicated repeated dependencies on the same task, and re-sorted <code>ready</code> dynamically for alphabetical tie-breaking.</li>
+          <li><strong>Execution &amp; retries</strong>: Fixed <code>retries=0</code> never running (<code>range(task.retries + 1)</code>) and passed <code>dict(results)</code> so mutating the dict inside a task cannot corrupt scheduler state.</li>
+        </ul>
+      </div>
+
+      <div class="task-card">
+        <div class="task-header">
+          <div class="task-title">Task 2: Safe Recursive-Descent Filter DSL (<code>query_eval.py</code> + 54 tests)</div>
+          <span class="pill pill-green">10 / 10</span>
+        </div>
+        <ul>
+          <li>Built a complete 360-line hand-rolled tokenizer, recursive-descent parser, and AST evaluator with <code>QuerySyntaxError(SyntaxError)</code> and <strong>zero <code>eval()</code> / <code>exec()</code> calls</strong> (verified via Python <code>ast.walk</code>).</li>
+          <li><strong>Strict Python type traps handled cleanly</strong>: avoided <code>isinstance(True, int)</code> pitfalls everywhere (<code>True == 1</code> → <code>False</code>, <code>False == 0</code> → <code>False</code>, <code>True &gt; 0</code> → <code>False</code>, <code>True in [0, 1, 2]</code> → <code>False</code>, <code>[1, True] == [1, 1]</code> → <code>False</code>).</li>
+          <li><strong>Missing/non-dict dotted paths</strong> safely resolve to <code>None</code>; incompatible order comparisons (<code>"10" &gt; 5</code>, <code>None &lt; 0</code>) return <code>False</code> without raising <code>TypeError</code>.</li>
+          <li>Full precedence hierarchy (<code>()</code> &gt; comparisons &gt; chained unary <code>not</code> &gt; <code>and</code> &gt; <code>or</code>), string escapes, negative floats, and list membership.</li>
+        </ul>
+      </div>
+
+      <div class="task-card">
+        <div class="task-header">
+          <div class="task-title">Task 3: Weighted Sliding-Window Rate Limiter &amp; CLI (<code>rate_limiter.py</code> + 28 tests)</div>
+          <span class="pill pill-green">10 / 10</span>
+        </div>
+        <ul>
+          <li>Exact half-open interval <code>(timestamp - window_seconds, timestamp]</code> eviction (events at <code>timestamp - window_seconds</code> expire on the boundary).</li>
+          <li>Accurate multi-event chronological expiry scan to compute exact <code>retry_after</code> for weighted costs, returning <code>inf</code> (<code>null</code> in JSONL) when <code>cost &gt; limit</code>, and never recording denied requests.</li>
+          <li>Clean <code>stdin</code> → <code>stdout</code> JSON Lines CLI tested end-to-end via <code>subprocess</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>
+        <span>2. Turn-by-Turn Telemetry &amp; Thinking Profile</span>
+        <span class="pill pill-green">92.6% KV Cache Hit Rate</span>
+      </h2>
+      <p style="margin-top: 0; color: var(--muted); font-size: 14px;">
+        Notice how the model front-loaded deep architectural planning in Turn 3 (5,400 reasoning tokens), switched to fast direct code emission in Turns 6–12 (2–7 reasoning tokens per file at 38–45 tok/s), and ran a final self-audit in Turn 13.
+      </p>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Turn</th>
+              <th>Action / Tools</th>
+              <th class="num">Uncached In</th>
+              <th class="num">KV Cached</th>
+              <th class="num">Visible Out</th>
+              <th class="num">Reasoning</th>
+              <th class="num">TTFT (s)</th>
+              <th class="num">Gen (s)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><code>read</code> SPEC.md &amp; buggy_scheduler.py</td>
+              <td class="num">3,812</td>
+              <td class="num">10,240</td>
+              <td class="num">137</td>
+              <td class="num">259</td>
+              <td class="num">39.7</td>
+              <td class="num">7.4</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><code>read</code> workspace check</td>
+              <td class="num">4,001</td>
+              <td class="num">12,288</td>
+              <td class="num">56</td>
+              <td class="num">0</td>
+              <td class="num">43.9</td>
+              <td class="num">0.1</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Deep plan + <code>edit</code> buggy_scheduler.py (1/3)</td>
+              <td class="num">1,278</td>
+              <td class="num">16,287</td>
+              <td class="num">239</td>
+              <td class="num" style="color: var(--purple); font-weight: 600;">5,400</td>
+              <td class="num">14.5</td>
+              <td class="num">223.1</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><code>edit</code> buggy_scheduler.py (2/3)</td>
+              <td class="num">684</td>
+              <td class="num">22,528</td>
+              <td class="num">474</td>
+              <td class="num">0</td>
+              <td class="num">18.2</td>
+              <td class="num">0.1</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><code>edit</code> buggy_scheduler.py (3/3)</td>
+              <td class="num">516</td>
+              <td class="num">23,210</td>
+              <td class="num">230</td>
+              <td class="num">0</td>
+              <td class="num">11.6</td>
+              <td class="num">0.1</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td><code>read</code> verify buggy_scheduler.py</td>
+              <td class="num">272</td>
+              <td class="num">23,724</td>
+              <td class="num">97</td>
+              <td class="num">2</td>
+              <td class="num">3.7</td>
+              <td class="num">2.5</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td><code>write</code> query_eval.py (45.3 tok/s)</td>
+              <td class="num">1,393</td>
+              <td class="num">23,994</td>
+              <td class="num">3,704</td>
+              <td class="num">7</td>
+              <td class="num">15.9</td>
+              <td class="num">81.7</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td><code>write</code> rate_limiter.py (42.5 tok/s)</td>
+              <td class="num">4,520</td>
+              <td class="num">24,576</td>
+              <td class="num">917</td>
+              <td class="num">4</td>
+              <td class="num">48.4</td>
+              <td class="num">21.6</td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td><code>write</code> test_scheduler.py (40.3 tok/s)</td>
+              <td class="num">941</td>
+              <td class="num">29,094</td>
+              <td class="num">2,828</td>
+              <td class="num">7</td>
+              <td class="num">11.1</td>
+              <td class="num">70.1</td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td><code>write</code> test_query_eval.py (39.2 tok/s)</td>
+              <td class="num">3,785</td>
+              <td class="num">29,094</td>
+              <td class="num">3,637</td>
+              <td class="num">4</td>
+              <td class="num">41.2</td>
+              <td class="num">92.7</td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td><code>write</code> test_rate_limiter.py (38.0 tok/s)</td>
+              <td class="num">3,768</td>
+              <td class="num">32,768</td>
+              <td class="num">2,967</td>
+              <td class="num">4</td>
+              <td class="num">41.1</td>
+              <td class="num">78.2</td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td><code>shell</code> run 120 unit tests → <strong>OK</strong></td>
+              <td class="num">635</td>
+              <td class="num">38,912</td>
+              <td class="num">103</td>
+              <td class="num">2</td>
+              <td class="num">8.0</td>
+              <td class="num">2.8</td>
+            </tr>
+            <tr>
+              <td>13</td>
+              <td>Spec audit + <code>grep</code> + <code>shell</code> CLI smoke test</td>
+              <td class="num">2,597</td>
+              <td class="num">39,545</td>
+              <td class="num">235</td>
+              <td class="num" style="color: var(--purple); font-weight: 600;">1,529</td>
+              <td class="num">30.0</td>
+              <td class="num">76.6</td>
+            </tr>
+            <tr>
+              <td>14</td>
+              <td>Final summary response</td>
+              <td class="num">1,227</td>
+              <td class="num">43,008</td>
+              <td class="num">556</td>
+              <td class="num">229</td>
+              <td class="num">14.9</td>
+              <td class="num">30.9</td>
+            </tr>
+            <tr style="font-weight: 700; background: rgba(255,255,255,0.03);">
+              <td colspan="2">Totals (14 Turns · 15 Tool Calls)</td>
+              <td class="num">29,429</td>
+              <td class="num">369,268</td>
+              <td class="num">16,180</td>
+              <td class="num">7,447</td>
+              <td class="num">342.1s</td>
+              <td class="num">687.5s</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>
+        <span>3. Hardware Comparison &amp; Practical Recommendations</span>
+        <span class="pill pill-amber">Dense 30B vs MoE 35B-A3B</span>
+      </h2>
+      <div class="two-col">
+        <div class="task-card">
+          <div class="task-title" style="margin-bottom: 8px;">Strengths</div>
+          <ul>
+            <li><strong>First-shot correctness</strong>: Wrote ~1,400 lines of Python + 120 unit tests across 6 files with zero failed runs or syntax hiccups.</li>
+            <li><strong>Tool reliability</strong>: Every OpenCode <code>edit</code>, <code>write</code>, <code>read</code>, <code>grep</code>, and <code>shell</code> call succeeded on attempt #1.</li>
+            <li><strong>Smart thinking budget</strong>: Doesn't over-think routine file writes; saves reasoning tokens for planning and verification.</li>
+            <li><strong>DFlash2 speculative decoding</strong> pushes dense 30B generation to <strong>38–45 tok/s</strong> on Mac mini.</li>
+          </ul>
+        </div>
+        <div class="task-card">
+          <div class="task-title" style="margin-bottom: 8px;">Trade-offs &amp; Tuning Tips</div>
+          <ul>
+            <li><strong>Prefill (TTFT) is the main bottleneck</strong>: As a dense 30B VLM (27.9B LM + 1.9B Vision), prefill took ~342s across 14 turns (vs 3–5× faster prefill on MoE <code>Qwen4-35B-A3B-oQ4h-mtp</code> in your oMLX logs).</li>
+            <li><strong>Easy win for faster TTFT</strong>: Your OpenCode config currently attaches <code>rea</code> (207 MCP tools) + <code>browse</code> (26 MCP tools) to every session, adding &gt;10k prompt tokens from Turn 1. Disabling <code>rea</code> when not reverse-engineering will noticeably cut Turn-1 and incremental prefill times.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>Bottom Line:</strong> <code>local/Muse-Glimmer-1.5-30B-oQ4e</code> is thoroughly reliable as a daily OpenCode coding worker on your Mac mini when you want high single-shot code quality and disciplined tool use without paying API token costs.
+      </div>
+    </section>
+
+    <footer>
+      Generated by OpenCode Orchestrator · Report file: <code>/home/mguffin/Work/muse-glimmer-1.5-report.html</code>
+    </footer>
+  </div>
+</body>
+</html>
